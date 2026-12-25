@@ -1,4 +1,4 @@
-# Anatomie Delta
+# AnatoLayer
 
 3D Körperatlas zum Lernen, Prototyp von Flavio Ritsch
 
@@ -10,7 +10,7 @@ Ein Doppelklick auf `index.html` reicht nicht, weil Browser das 3D Modell dann n
 **Wichtig: `index.html` muss auf GitHub direkt auf der ersten Seite des Repositorys zu sehen sein, nicht in einem Unterordner.** Sonst zeigt Vercel `404: NOT_FOUND`.
 
 1. ZIP entpacken und den entpackten Ordner öffnen.
-2. Auf GitHub ein neues Repository `anatomie-delta` anlegen, dann „uploading an existing file“ wählen.
+2. Auf GitHub ein neues Repository `AnatoLayer` anlegen, dann „uploading an existing file“ wählen.
 3. **Alle Dateien** markieren und hochladen, nicht den Ordner und nicht die ZIP. Unten auf „Commit changes“.
 4. Auf vercel.com/new das Repository importieren und auf „Deploy“ klicken. Es gibt nichts einzustellen, `vercel.json` regelt das.
 
@@ -21,23 +21,15 @@ Ein Doppelklick auf `index.html` reicht nicht, weil Browser das 3D Modell dann n
 |---|---|
 | Lerntexte, Ursprung, Ansatz, Innervation | `teile.js` |
 | Zusammenhänge, neue Themen | `themen.js` |
-| Bewegungen, beteiligte Muskeln, funktionelle Gruppen | `bewegungen.js` |
-| Bewegungssimulator | `bewegen.js` |
-| Reiter Gruppen | `gruppen.js` |
-| Prüfung, Anzahl der Fragen (`PRN`), Fragearten | `pruefung.js` |
-| Handy: Lernblatt zum Hochziehen | `handy.js` |
 | Farben, Abstände, Handy Ansicht | `stil.css` |
 | Farben der Muskeln, Licht, Material | `buehne.js` |
 | Was wann sichtbar ist | `sichtbar.js` |
 | Zoom, Tippen, Steuerknöpfe | `antippen.js` |
-| Kleine Körperkarte zum Springen | `karte.js` |
 | Suche und Infokarte | `entdecken.js` |
 | Feedbackschleife, Rundenlänge, Abstände | `ueben.js`, Tage in `lernstand.js` (`INT`) |
 | 3D Modell | `koerper.dat`, gehört fest zu `NETZE` in `teile.js`, nie einzeln tauschen |
-| Drehpunkte und Gewichte der Gelenke | `gelenke.js` und `gelenke.dat`, automatisch berechnet, nur zusammen tauschen |
 
 ## Gut zu wissen
-- Als App aufs Handy: iPhone in Safari „Teilen“, „Zum Home Bildschirm“. Android in Chrome Menü, „App installieren“.
 - Der Lernstand liegt im Browser, also pro Gerät. Umziehen geht mit „Lernstand sichern“ und „Lernstand laden“.
 - `offline.js` macht den Atlas nach dem ersten Besuch auch ohne Internet nutzbar. Das wirkt nur auf der Website (https).
 - Der Quellenhinweis zu BodyParts3D und Z Anatomy muss sichtbar bleiben, das verlangen die Lizenzen.
