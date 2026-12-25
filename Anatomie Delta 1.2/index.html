@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Anatomie Delta, 3D Körperatlas zum Lernen</title>
+<meta name="author" content="Flavio Ritsch">
+<meta name="description" content="Anatomie Delta: Drehbarer 3D Körperatlas zum Lernen mit Active Recall: Knochen, Muskeln, Sehnen, Ligamente, Gefäße, Nerven, Organe und Gehirn.">
+<meta name="theme-color" content="#2a1a33">
+<link rel="icon" href="symbol.svg">
+<link rel="apple-touch-icon" href="symbol-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anatomie Delta">
+<link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="koerper.dat" as="fetch" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head><body><div id="app">
+<header><h1>Anatomie Delta</h1><p id="proto">Prototyp von Flavio Ritsch</p></header><nav id="nav" aria-label="Bereiche"></nav>
+<div id="buehne"><div id="lade"><strong id="ltext">Der Körper wird geladen</strong><i><b id="lbal"></b></i></div><div id="schild" hidden></div><div id="steuer"></div><canvas id="karte" width="132" height="360" role="img" aria-label="Kleine Körperkarte, tippen springt zur Stelle"></canvas>
+ <div id="leiste"><div id="sicht"></div><div id="schichtbox"><label for="schicht">Muskeln abtragen</label><span id="sname" aria-live="polite"></span><div><button id="wenig" aria-label="Eine Muskelschicht zurückholen">−</button><input type="range" id="schicht" min="0" max="5" step="1" value="0"><button id="mehr" aria-label="Eine Muskelschicht abtragen">+</button></div></div></div></div>
+<aside>
+<button id="griff" aria-label="Lernblatt vergrößern"><i></i></button>
+<section id="s-entd">
+ <div><input type="search" id="suche" placeholder="Suchen, z. B. Soleus oder N. ulnaris" aria-label="Struktur suchen" autocomplete="off"><div id="treffer" style="margin-top:6px"></div></div>
+ <div id="info" aria-live="polite"></div>
+ <div><p class="mut" style="margin-bottom:6px">Ansicht</p><div class="chips" id="vor"></div></div>
+ <div><label for="farbe">Farben</label><select id="farbe" style="margin-top:6px"><option value="natur">Natürlich</option><option value="nerv">Muskeln nach Nerv</option></select><div id="legende" class="liste" style="margin-top:8px"></div></div>
+ <div><p class="mut" style="margin-bottom:6px">Einzelne Systeme</p><div class="schalter" id="sys"></div></div>
+ <div class="reihe"><button id="zurueck">Letztes Ausblenden zurück</button><button id="alles">Alles zurücksetzen</button></div>
+ <div class="reihe"><button id="sichern">Lernstand sichern</button><button id="holen">Lernstand laden</button><input type="file" id="datei" accept=".json" hidden></div>
+ <p class="mut"><strong>Prototyp von Flavio Ritsch.</strong> Zum Lernen gedacht, kann Fehler enthalten. 3D Modell: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" style="color:inherit">CC BY SA 2.1 Japan</a>, vereinfacht. Ligamente, Nerven, Sehnenflächen und die meisten Gefäße: <a href="https://www.z-anatomy.com" style="color:inherit">Z Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" style="color:inherit">CC BY SA 4.0</a>, angepasst. Dieser Atlas steht unter denselben Bedingungen. Verläufe sind vereinfacht und können um einige Millimeter abweichen.</p>
+</section>
+<section id="s-quiz" hidden><div id="uart" class="reihe"><button data-t="find">Finden</button><button data-t="name">Benennen</button></div><div id="qf" aria-live="polite"></div><details id="qwahl"><summary><span class="mut">Was üben?</span> <strong id="qkurz"></strong></summary><div class="chips" id="qs"></div><div class="chips" id="qr" style="margin-top:8px"></div><div style="margin-top:10px"><label for="qg">Funktionelle Gruppe</label><select id="qg" style="margin-top:6px"></select></div></details></section>
+<section id="s-grup" hidden><div id="gf"></div></section>
+<section id="s-prf" hidden><div id="pf"></div></section>
+<section id="s-bew" hidden><div id="bf"></div></section>
+<section id="s-them" hidden><div id="tf"></div></section>
+</aside></div>
+<!-- Reihenfolge ist wichtig: erst Bibliothek und Inhalte, dann die Teile der App -->
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="teile.js"></script>
+<script src="themen.js"></script>
+<script src="bewegungen.js"></script>
+<script src="gelenke.js"></script>
+<script src="basis.js"></script>
+<script src="lernstand.js"></script>
+<script src="buehne.js"></script>
+<script src="sichtbar.js"></script>
+<script src="antippen.js"></script>
+<script src="karte.js"></script>
+<script src="entdecken.js"></script>
+<script src="ueben.js"></script>
+<script src="zusammenhaenge.js"></script>
+<script src="gruppen.js"></script>
+<script src="bewegen.js"></script>
+<script src="pruefung.js"></script>
+<script src="handy.js"></script>
+<script src="navigation.js"></script>
+<script src="laden.js"></script>
+</body></html>

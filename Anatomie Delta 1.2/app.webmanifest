@@ -1,0 +1,27 @@
+{
+ "name": "Anatomie Delta",
+ "short_name": "Anatomie Delta",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#1c1422",
+ "theme_color": "#2a1a33",
+ "lang": "de",
+ "icons": [
+  {
+   "src": "symbol-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "symbol-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "symbol.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

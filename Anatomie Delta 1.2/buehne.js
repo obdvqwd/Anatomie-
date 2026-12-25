@@ -1,12 +1,16 @@
 // ---- 3D Bühne ----
 const bu=$('buehne'),szene=new THREE.Scene(),kam=new THREE.PerspectiveCamera(32,1,5,9000);kam.up.set(0,0,1);
 let ren;try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('ltext').textContent='Dein Browser zeigt hier kein 3D an. Probier es am Computer oder in einem anderen Browser.';throw e}
-ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setClearColor(0,0);ren.outputEncoding=THREE.sRGBEncoding;bu.prepend(ren.domElement);ren.domElement.setAttribute('aria-label','Drehbarer 3D Körper');
+const SCHARF=Math.min(devicePixelRatio,2);let guete=SCHARF,langsam=0,ruhT=0;ren.setPixelRatio(SCHARF);ren.setClearColor(0,0);ren.outputEncoding=THREE.sRGBEncoding;bu.prepend(ren.domElement);ren.domElement.setAttribute('aria-label','Drehbarer 3D Körper');
 szene.add(new THREE.HemisphereLight(0xfff6ee,0x6a5060,.62));for(const[c,i,x,y,z]of[[0xfff2e2,.95,-420,620,500],[0xbfd0ff,.3,700,120,200],[0xffe3d6,.34,250,350,-900]]){const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);kam.add(l);l.target=kam}szene.add(kam);
-const ste=new THREE.OrbitControls(kam,ren.domElement);ste.enableDamping=false;ste.enableZoom=false;ste.touches.TWO=-1;
-let faellig=false;const mal=()=>{if(!faellig){faellig=true;requestAnimationFrame(()=>{faellig=false;{const d=kam.position.distanceTo(ste.target);DICK.value=Math.min(1.5,Math.max(0,d-500)*.0006);kam.near=Math.max(.6,Math.min(d*.03,40));kam.updateProjectionMatrix();ren.render(szene,kam)}})}};
+const ste=new THREE.OrbitControls(kam,ren.domElement);ste.enableDamping=true;ste.dampingFactor=.085;ste.rotateSpeed=.85;ste.minPolarAngle=.1;ste.maxPolarAngle=Math.PI-.1;ste.enableZoom=false;ste.touches.TWO=-1;
+let scharf=false,faellig=false,fahrt=false,zb=0,nachBild=()=>{};
+// Restschwung stoppen, sobald eine Kamerafahrt beginnt
+const ruhe=()=>{ste.enableDamping=false;ste.update();ste.enableDamping=true};const mal=()=>{if(!faellig){faellig=true;requestAnimationFrame(()=>{faellig=false;const j=performance.now();ste.dampingFactor=1-Math.exp(-Math.min(.5,Math.max(.004,(j-zb)/1000))*5);{const dt=j-zb;if(dt<200&&zb)langsam=langsam*.85+dt*.15;
+  // Ruckelt es beim Bewegen, wird kurz gröber gezeichnet und im Stillstand wieder scharf
+  if(langsam>30&&guete>.9&&dt<200){guete=Math.max(.9,guete*.8);langsam=18;ren.setPixelRatio(guete)}clearTimeout(ruhT);if(guete<SCHARF)ruhT=setTimeout(()=>{if(tab=='bew'&&BW.spiel)return;const g=guete;ren.setPixelRatio(SCHARF);ren.render(szene,kam);guete=g;scharf=true},260);if(scharf){scharf=false;if(guete<SCHARF)ren.setPixelRatio(guete)}}zb=j;if(ste.enableDamping&&!fahrt)ste.update();{const d=kam.position.distanceTo(ste.target);DICK.value=Math.min(1.5,Math.max(0,d-500)*.0006);kam.near=Math.max(.6,Math.min(d*.03,40));kam.updateProjectionMatrix();ren.render(szene,kam);nachBild()}})}};
 ste.addEventListener('change',mal);
-const ro=new ResizeObserver(()=>{const w=bu.clientWidth,h=bu.clientHeight-62;if(w<1||h<1)return;ren.setSize(w,h,false);kam.aspect=w/h;kam.updateProjectionMatrix();mal()});ro.observe(bu);
+// Größe der Bühne: siehe handy.js
 
 const teile=[],nach={};const MAT={};
 // Oberfläche: Muskelfasern, Sehnenglanz und eingebackene Schatten im Shader. art: 0 Knochen, 1 Muskel, 2 glatt, 3 Organ, 4 durchsichtig, 5 markiert
@@ -29,8 +33,8 @@ const ART={k:0,m:1,s:2,b:2,a:6,v:6,n:6,o:3,h:3};
 const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7)/997;
 const NATUR={k:[.125,.34,.8],m:[.994,.5,.35],s:[.11,.3,.87],b:[.13,.26,.78],a:[.995,.76,.45],v:[.61,.48,.45],n:[.128,.85,.6],o:[.03,.42,.58],h:[.97,.34,.72]};
 const ORGF={lebe:'#8e3a2c',gall:'#4f8a3c',milz:'#7b2d4e',nier:'#9c4036',nebe:'#e0b04a',panc:'#e3b173',maga:'#d98b7a',lob:'#e2a3a0',lmi:'#d99591',lun:'#cf8984',trac:'#cfd9dc',bron:'#bccbd0',herz:'#b5322f',blas:'#e0c06a',uret:'#e7cf8a',harn:'#e7cf8a',auge:'#f4f4ee',thym:'#d8b48f',oeso:'#c98276',weis:'#f1e9dc',vela:'#69b4e0',v3:'#69b4e0',v4:'#69b4e0',aqua:'#69b4e0',plch:'#c64f6b'};
-const KEIM={k:'#4c8df0',m:'#e2574c',e:'#f2c037'},KN={k:'Ektoderm und Neuralleiste',m:'Mesoderm',e:'Entoderm'};
+
 let farbe='natur';
-function farb(p){const t=TEILE[p.k];if(farbe=='keim')return KEIM[t.kb];if(farbe=='nerv'&&t.s=='m')return NERVEN[t.nk][1];
- if(ORGF[p.k])return ORGF[p.k];if(p.k=='apul')return '#3f62b0';if(p.k=='vpul')return '#c62f2f';if(ohneM&&farbe=='natur'&&(t.s=='s'||t.s=='b'))return t.s=='s'?'#8fd0e6':'#9ad79a';
+function farb(p){const t=TEILE[p.k];const g=tab=='bew'?bFarb(p):tab=='grup'?gfarb[p.k]:null;if(g)return g;if(farbe=='nerv'&&t.s=='m')return NERVEN[t.nk][1];
+ if(ORGF[p.k])return ORGF[p.k];if(p.k=='knkn')return '#cfd2c8';if(p.k=='apul')return '#3f62b0';if(p.k=='vpul')return '#c62f2f';if(ohneM&&farbe=='natur'&&(t.s=='s'||t.s=='b'))return t.s=='s'?'#8fd0e6':'#9ad79a';
  const[h,s,l]=NATUR[t.s],q=hash(p.k)-.5;return '#'+new THREE.Color().setHSL((h+q*(t.s=='o'?.06:t.s=='h'?.42:t.s=='m'?.014:DUENN.includes(t.s)?.01:.02)+1)%1,s,l+q*(t.s=='k'?.04:t.s=='m'?.09:.07)).getHexString()}

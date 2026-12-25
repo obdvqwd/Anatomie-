@@ -1,0 +1,24 @@
+// ---- Sichtbarkeit ----
+const an={k:1,m:1,s:0,b:1,a:0,v:0,n:0,o:0,h:0};let schicht=0,weg=[],nur=null,wahl=null,geist=false,solo=null,umg=9,umgAn=null,basis=9;
+const glas=k=>{const t=TEILE[k];return t.s=='o'||t.s=='h'||'avn'.includes(t.s)&&(t.r=='ko'||t.r=='ru')||t.s=='k'};
+function zustand(p){if(tab=='bew')return bZustand(p);const t=TEILE[p.k];if(tab=='grup'&&GR<4&&(p.d=='l'||t.s=='k'&&GR!=1&&!['ar','ha','be','fu'].includes(t.r)&&p.k!='sacr'))return t.s=='k'?.5:0;if((solo||nur)&&umg<9&&t.s=='m'&&p.k!=solo&&!nur?.has(p.k)&&!(wahl&&p.k==wahl.k))return p.s>umg?1:0;if(solo)return p.k==solo?(t.s=='k'||umg<9?2:1):t.s=='k'?(glas(solo)?.5:1):0;if(wahl&&(p==wahl.p||wahl.alle&&p.k==wahl.k))return 2;if(nur&&TH!=null&&tab=='them'&&p.d=='l'&&/INNEN|SEIT/.test(THEMEN[TH][6]))return 0;if(nur)return nur.has(p.k)?1:t.s=='k'?(tab=='grup'?1:geist||nur.size==1&&glas([...nur][0])||nur.size>4?.5:1):0;if(weg.some(w=>w.includes(p)))return 0;
+ if(!an[t.s]&&!(t.s=='s'&&!p.von&&an.m))return 0;if(t.s=='m'&&p.s&&p.s<=schicht)return 0;if(t.s=='b'&&schicht>1&&an.m&&!an.b2)return 0;return geist&&t.s=='k'?.5:1}
+let ohneM=false;function zeichne(){if((solo||nur)!==umgAn){umgAn=solo||nur;umg=9}ohneM=true;for(const p of teile){p.z=zustand(p);if(p.z&&TEILE[p.k].s=='m')ohneM=false}for(const p of teile){const z=p.z,t=TEILE[p.k];p.m.visible=z>0;if(z)p.m.material=z==2?mat('#ffcf33',5,p.von):z==.5?mat('#cdbbe6',4):mat(farb(p),ART[t.s],p.von);p.m.renderOrder=z==.5?1:0}schichtUI();if(tab=='bew')pose(BW.t);mal()}
+// Regler auf der Bühne. Ganz rechts sind alle Muskeln weg. Ist nur eine Struktur zu sehen, holt er die Muskeln drumherum zurück.
+const STUFE=v=>v>4?9:v,istStufe=()=>Math.min(5,solo||nur?umg:an.m?schicht:9);
+function schichtUI(){const v=istStufe();$('schichtbox').classList.toggle('voll',v>0);$('schicht').value=v;$('sname').textContent=solo||nur?['alle dazu','1 Schicht weg','2 weg','3 weg','4 weg','nur Auswahl'][v]:['alle da','1 Schicht weg','2 weg','3 weg','4 weg','alle weg'][v];$('schicht').setAttribute('aria-valuetext',$('sname').textContent)}
+function abtragen(v){if(solo||nur)umg=STUFE(v);else{if(v<5)an.m=1;schicht=STUFE(v);if((tab=='find'||tab=='name')&&qs=='m'&&!fertig&&ziel&&schicht>basis){schicht=basis;regler();zeichne();$('sname').textContent='tiefste Stufe';return}}regler();zeichne()}
+const box=l=>{const b=new THREE.Box3();l.forEach(p=>b.union(p.b));return b};
+let ani=0;
+function fahr(b,r){const c=b.getCenter(new THREE.Vector3()),g=b.getSize(new THREE.Vector3());r=(r||kam.position.clone().sub(ste.target)).normalize();
+ const f=Math.tan(kam.fov*Math.PI/360),br=Math.abs(r.x)>.7?g.y:g.x,d=Math.max(g.z/f/2,br/f/2/kam.aspect,40)*1.16+Math.min(g.x,g.y)/2,ziel=c.clone().addScaledVector(r,d);
+ ruhe();bogen(c,r,d,620)}
+function bogen(c,r,d,dauer){const t0=ste.target.clone(),w=kam.position.clone().sub(t0),d0=w.length(),wi=v=>[Math.atan2(v.y,v.x),Math.asin(Math.max(-.995,Math.min(.995,v.z)))],[a0,h0]=wi(w.normalize()),[a1,h1]=wi(r),da=((a1-a0+Math.PI*3)%(Math.PI*2))-Math.PI,s=performance.now(),n=++ani,ru=matchMedia('(prefers-reduced-motion:reduce)').matches;fahrt=true;
+ const sch=j=>{if(n!=ani)return;const q=ru?1:Math.min(1,Math.max(0,(j-s)/dauer)),e=q<.5?4*q*q*q:1-(2-2*q)**3/2,a=a0+da*e,h=h0+(h1-h0)*e;ste.target.lerpVectors(t0,c,e);kam.position.set(Math.cos(a)*Math.cos(h),Math.sin(a)*Math.cos(h),Math.sin(h)).multiplyScalar(d0*(d/d0)**e).add(ste.target);ste.update();mal();if(q<1)requestAnimationFrame(sch);else fahrt=false};requestAnimationFrame(sch)}
+// Beim Anfassen liegt der Drehpunkt auf der Oberfläche in der Bildmitte, so dreht sich genau das, was man ansieht
+ste.addEventListener('start',()=>{ani++;fahrt=false;frei=true;const m=mitte(),n=kam.getWorldDirection(new THREE.Vector3()),t=m.sub(kam.position).dot(n);if(t>15)ste.target.copy(kam.position).addScaledVector(n,t+Math.min(60,t*.06))});
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),VORN=V(0,-1,.04),HINT=V(0,1,.04),SEIT=V(-1,-.02,.04);
+const bereich=r=>r=='ganz'?box(teile):box(teile.filter(p=>{const t=TEILE[p.k];if(t.s!='k'&&(t.s!='m'||r!='ru'))return false;return r=='ko'?t.r=='ko'&&p.b.min.z>1430:r=='ru'?t.r=='ru':t.r==r&&p.d!='l'||r=='ar'&&t.r=='ha'&&p.d!='l'&&t.s=='k'}));
+const SICHT=[['Vorn',()=>fahr(aktuell(),VORN)],['Hinten',()=>fahr(aktuell(),HINT)],['Seite',()=>fahr(aktuell(),SEIT)],...[['ganz','Ganz'],['ko','Kopf'],['ru','Rumpf'],['ar','Arm'],['ha','Hand'],['be','Bein'],['fu','Fuß']].map(([r,n])=>[n,()=>{ort=r;frei=false;fahr(bereich(r))}])];
+let ort='ganz';const aktuell=()=>wahl&&tab=='entd'?box(teile.filter(p=>p==wahl.p||wahl.alle&&p.k==wahl.k)):solo?box(teile.filter(p=>p.k==solo)):nur&&(tab=='them'||tab=='grup')?box(teile.filter(p=>nur.has(p.k)&&(tab=='them'||p.d!='l'||GR>3))):tab=='bew'?bBox():bereich(ort);
+$('sicht').append(...SICHT.map(([n,f])=>el('button',{textContent:n,onclick:f})));
