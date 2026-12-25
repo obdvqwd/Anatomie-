@@ -1,5 +1,4 @@
 // ---- Navigation ----
-let tab='entd';
 // Kürzel, Name, kurzer Name fürs Handy, Zeichen
 const TABS=[['entd','Entdecken','Entdecken','<circle cx="12" cy="5" r="2.6"/><path d="M12 8v7M6 10.5h12M12 15l-3.5 6M12 15l3.5 6"/>'],['grup','Gruppen','Gruppen','<path d="M7 3c-3 5-3 13 0 18M12 3c-1.5 5-1.5 13 0 18M17 3c3 5 3 13 0 18"/>'],['bew','Bewegen','Bewegen','<path d="M5 20l5-9M10 11l8-3"/><circle cx="10" cy="11" r="2.4"/><path d="M19 14a9 9 0 0 1-5 6"/>'],['find','Finden','Üben','<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/>'],['name','Benennen','Benennen','<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 10.5h8"/>'],['prf','Prüfung','Prüfung','<path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2.4 2.4L16 11"/>'],['them','Zusammenhänge','Themen','<circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="9" r="2.6"/><circle cx="9" cy="18" r="2.6"/><path d="M8.5 6.6l7 1.8M6.6 8.5l1.8 7M16.4 11l-5.6 5.2"/>']];
 $('nav').append(...TABS.map(([i,n,kn,z])=>el('button',{id:'t-'+i,'aria-label':n,innerHTML:`<svg viewBox="0 0 24 24" aria-hidden="true">${z}</svg><span class="lang">${n}</span><span class="kurz">${kn}</span>`,onclick:()=>{location.hash=i;geh(i)}})));

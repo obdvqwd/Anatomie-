@@ -1,7 +1,7 @@
 // ---- Handy: Lernblatt zum Hochziehen ----
 // Auf schmalen Bildschirmen liegt der Lernbereich als Blatt über der Bühne: klein, mittel oder groß.
 const schmal=matchMedia('(max-width:760px) and (min-height:521px),(max-width:560px)'),blatt=document.querySelector('aside');let BL='klein';
-const blattH=s=>{const h=bu.clientHeight;return Math.round(s=='gross'?h-52:s=='mittel'?Math.min(h*.46,h-250):Math.min(tab=='find'?236:tab=='bew'||tab=='prf'?192:156,h*.4))};
+const blattH=s=>{const h=bu.clientHeight;return Math.round(s=='gross'?h-52:s=='mittel'?Math.min(h*.46,h-250):Math.min(tab=='find'?236:tab=='bew'||tab=='prf'?192:156,h*.42))};
 const setzH=h=>document.documentElement.style.setProperty('--blatt',(schmal.matches?h:0)+'px');
 function blattAuf(s){BL=s;blatt.dataset.gr=s;setzH(blattH(s));$('griff').setAttribute('aria-label',s=='gross'?'Lernblatt verkleinern':'Lernblatt vergrößern');buehneNeu()}
 // Die Bühne passt sich nur klein und mittel an. Bei groß bleibt sie, wie sie war.

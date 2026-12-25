@@ -1,5 +1,6 @@
 // ---- Antippen ----
 const ray=new THREE.Raycaster(),cv=ren.domElement;const drehen=()=>{const w=kam.position.clone().sub(ste.target),a=Math.atan2(w.y,w.x),d=WINKEL.map(x=>Math.abs(((a-x+Math.PI*3)%(Math.PI*2))-Math.PI)),i=d.indexOf(Math.min(...d));SICHT[(i+1)%3][1]()};let ab=null,letzt=null;
+const koerperteile=()=>teile.filter(p=>p.z>0).map(p=>p.m);
 const strahl=(x,y)=>{const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),kam)};
 function treffe(x,y){strahl(x,y);const l=teile.filter(p=>p.z>=1),h=ray.intersectObjects(l.map(p=>p.m));let a=h[0],p=a?.object.userData.p;if(p){const s=h.find(t=>t.object.userData.p.von==p&&t.distance<a.distance+.6);if(s)return s.object.userData.p}
  // dünne Strukturen großzügig treffen
@@ -7,11 +8,11 @@ function treffe(x,y){strahl(x,y);const l=teile.filter(p=>p.z>=1),h=ray.intersect
  return p||null}
 cv.addEventListener('pointerdown',e=>{ab=ab?{x:-99,y:-99}:{x:e.clientX,y:e.clientY}});
 addEventListener('pointerup',e=>{const a=ab;ab=null;if(!a||e.target!=cv||e.button||Math.hypot(e.clientX-a.x,e.clientY-a.y)>7)return;const j=performance.now(),x=e.clientX,y=e.clientY;
- if(letzt&&j-letzt.j<330&&Math.hypot(x-letzt.x,y-letzt.y)<24&&!(tab=='find'&&!fertig||tab=='prf')){letzt=null;strahl(x,y);if(ray.intersectObjects(teile.filter(p=>p.z>0).map(p=>p.m)).length)gleite(punkt(x,y),.42,true);else{ort='ganz';fahr(bereich('ganz'))}return}letzt={j,x,y};tippe(treffe(x,y))});
+ if(letzt&&j-letzt.j<330&&Math.hypot(x-letzt.x,y-letzt.y)<24&&!(tab=='find'&&!fertig||tab=='prf')){letzt=null;strahl(x,y);if(ray.intersectObjects(koerperteile()).length)gleite(punkt(x,y),.42,true);else{ort='ganz';fahr(bereich('ganz'))}return}letzt={j,x,y};tippe(treffe(x,y))});
 addEventListener('pointercancel',()=>ab=null);
 // Zoomen immer auf die Stelle unter Maus oder Fingern
 const MITTE=new THREE.Vector3(0,-95,830),RAUM=new THREE.Box3(new THREE.Vector3(-330,-260,-20),new THREE.Vector3(330,120,1680));
-function punkt(x,y){strahl(x,y);const t=ray.intersectObjects(teile.filter(p=>p.z>0).map(p=>p.m))[0];if(t)return t.point.clone();const n=kam.getWorldDirection(new THREE.Vector3());return ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n,ste.target),new THREE.Vector3())||ste.target.clone()}
+function punkt(x,y){strahl(x,y);const t=ray.intersectObjects(koerperteile())[0];if(t)return t.point.clone();const n=kam.getWorldDirection(new THREE.Vector3());return ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n,ste.target),new THREE.Vector3())||ste.target.clone()}
 function zoome(P,f){const d=kam.position.distanceTo(P),z=kam.position.distanceTo(ste.target);if(f<1&&d*f<14||f>1&&z*f>6500)return;ani++;fahrt=false;frei=true;kam.position.sub(P).multiplyScalar(f).add(P);ste.target.sub(P).multiplyScalar(f).add(P);if(f>1&&z>1100){const k=ste.target.clone();ste.target.lerp(MITTE,Math.min(.5,(z-1100)/2600*(f-1)*4));kam.position.add(ste.target.clone().sub(k))}klemm()}
 function klemm(){const a=ste.target.clone();RAUM.clampPoint(a,a);const d=a.sub(ste.target);ste.target.add(d);kam.position.add(d);kam.lookAt(ste.target);mal()}
 function schieb(dx,dy,tiefe){ani++;fahrt=false;frei=true;const h=2*(tiefe||kam.position.distanceTo(ste.target))*Math.tan(kam.fov*Math.PI/360)/cv.clientHeight,v=new THREE.Vector3().setFromMatrixColumn(kam.matrix,0).multiplyScalar(-dx*h).addScaledVector(new THREE.Vector3().setFromMatrixColumn(kam.matrix,1),dy*h);kam.position.add(v);ste.target.add(v);klemm()}
@@ -26,4 +27,4 @@ cv.addEventListener('touchend',e=>{if(e.touches.length<2)zwei=null},{passive:tru
 const mitte=()=>{const r=cv.getBoundingClientRect();return punkt(r.left+r.width/2,r.top+r.height/2)};
 const rueck=(x,y)=>{const h=cv.clientHeight*.3,c0=kam.position.clone(),t0=ste.target.clone();schieb(x*h,y*h);const c1=kam.position.clone(),t1=ste.target.clone();kam.position.copy(c0);ste.target.copy(t0);weich(c0,t0,c1,t1)};
 const STEUER=[['+','Näher heran',()=>gleite(mitte(),.6)],['−','Weiter weg',()=>gleite(ste.target.clone(),1.65)],['↑','Nach oben',()=>rueck(0,1)],['↓','Nach unten',()=>rueck(0,-1)],['←','Nach links',()=>rueck(1,0)],['→','Nach rechts',()=>rueck(-1,0)]];
-$('steuer').append(...[STEUER[0],STEUER[1],['⤢','Ganzer Körper',()=>{ort='ganz';fahr(bereich('ganz'))}],['↻','Ansicht wechseln: vorn, hinten, Seite',drehen]].map(([t,n,f],i)=>el('button',{class:i<2?'zoom':i==3?'dreh':'',textContent:t,'aria-label':n,title:n,onclick:f})));
+$('steuer').append(...[STEUER[0],STEUER[1],['⤢','Alles zeigen',()=>{ort='ganz';fahr(bereich('ganz'))}],['↻','Ansicht wechseln: vorn, hinten, Seite',drehen]].map(([t,n,f],i)=>el('button',{class:i<2?'zoom':i==3?'dreh':'',textContent:t,'aria-label':n,title:n,onclick:f})));
