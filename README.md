@@ -86,6 +86,9 @@ Beim Drehen zeichnet die Seite schnell und ohne Schatten. Steht der Körper stil
 - Alle Adressen zeigen auf `https://anatomie-delta.vercel.app/`. Mit eigener Domain in allen `.html` Dateien, `sitemap.xml` und `robots.txt` ersetzen.
 - Direktlink zu einer Struktur: `/#s=bibr` öffnet den M. biceps brachii. Die Kürzel stehen in `teile.js`.
 
+## Besucher zählen
+In Vercel beim Projekt unter „Analytics“ auf „Enable“ klicken, dann neu deployen. `npm` und React braucht man nicht, das erledigt `statistik.js`. Abschalten: die Datei leeren.
+
 ## Gut zu wissen
 - Als App aufs Handy: iPhone in Safari „Teilen“, „Zum Home Bildschirm“. Android in Chrome Menü, „App installieren“.
 - Der Lernstand liegt im Browser, also pro Gerät. Umziehen geht mit „Lernstand sichern“ und „Lernstand laden“ unter „Über diese Seite und Sicherung“ (Entdecken, ganz unten). Die Datei enthält auch die Prüfungen.
