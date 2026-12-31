@@ -15,7 +15,12 @@
 <meta name="apple-mobile-web-app-title" content="Anatomie Delta">
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="stil.css">
-<noscript><style>#lade{display:none}</style></noscript></head><body><noscript><p style="padding:20px">Der 3D Atlas braucht JavaScript. Ohne JavaScript kannst du die <a href="anatomie-lernen-kostenlos.html">Übersicht mit Muskeltabellen, Gelenken, Nerven und Fragen</a> lesen.</p></noscript><div id="app">
+<noscript><style>#lade{display:none}</style></noscript>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body><noscript><p style="padding:20px">Der 3D Atlas braucht JavaScript. Ohne JavaScript kannst du die <a href="anatomie-lernen-kostenlos.html">Übersicht mit Muskeltabellen, Gelenken, Nerven und Fragen</a> lesen.</p></noscript><div id="app">
 <header><h1>Anatomie Delta</h1><p id="proto">Prototyp von Flavio Ritsch</p></header><nav id="nav" aria-label="Bereiche"></nav>
 <div id="buehne"><div id="lade" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100"><strong id="ltext">3D Körper wird geladen</strong><i><b id="lbal"></b></i><small id="lklein">Kostenlos, ohne Anmeldung</small></div><div id="nach" hidden aria-live="off"><span></span><i></i></div><div id="schild" hidden></div><div id="steuer"></div><div id="plab" hidden><svg aria-hidden="true"></svg></div><canvas id="karte" width="132" height="360" role="img" aria-label="Kleine Körperkarte, tippen springt zur Stelle"></canvas>
  <div id="tipp" hidden>Tippe auf eine Struktur</div><div id="leiste"><div id="sicht" role="group" aria-label="Ansicht und Bereich"></div><div id="schichtbox" role="group" aria-label="Muskeln abtragen"><b>Muskeln abtragen</b><div id="stapel"></div><span id="sname" aria-live="polite"></span></div></div></div>
