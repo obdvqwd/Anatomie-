@@ -18,19 +18,20 @@ const GEL=[
 ['kiefer','Kiefer','kiefer','Dreh und Gleitgelenk mit Diskus','Mundöffnung etwa 40 bis 50 mm',['kman','kfro','kzyg'],[-1,-.45,.02]]
 ];
 // Bewegungen: Gelenk, Name, Start, Ende, Hauptmuskeln, Hilfsmuskeln, Merksatz, Gradanzeige [von,bis]. key:r oder key:l meint nur eine Seite.
+// key/0 meint nur einen Teil des Muskels: die Ziffern sind die Plätze in partes.js, von 0 gezählt. delt/02 ist Pars clavicularis und Pars spinalis.
 const F3=[{flex:78},{flex:92},{flex:58}],D3=[{flex:20},{beug:40},{beug:62}],je=(n,o)=>Array.from({length:n},()=>o);
 const BEW=[
-['schulter','Anteversion',0,[{abds:10},{ante:105}],['delt','pema'],['bibr','corb'],'Pars clavicularis des Deltoideus und des Pectoralis major. Über 90 Grad dreht das Schulterblatt mit (Serratus anterior, Trapezius).',[0,115]],
-['schulter','Retroversion',0,[{},{ante:-38}],['lat','tema','delt'],['trbr'],'Vom Deltoideus nur die Pars spinalis, vom Triceps nur das Caput longum.',[0,38]],
-['schulter','Abduktion',0,[{abds:28},{abd:86}],['delt','susp'],['bibr','sean','trap'],'Der Supraspinatus hilft vor allem am Anfang. Serratus anterior und Trapezius drehen das Schulterblatt, nur so geht es über 90 Grad.',[0,114]],
-['schulter','Adduktion',[{abds:28},{abd:86}],0,['pema','lat','tema'],['trbr','corb','temi'],'Die kräftigen Muskeln zum Klettern und Hochziehen.',[114,0]],
-['schulter','Innenrotation',0,[{},{inn:75}],['subs','pema','lat','tema'],['delt','bibr'],'Subscapularis ist der wichtigste Innenrotator. Test: Lift off, Handrücken vom Rücken abheben.',[0,75]],
-['schulter','Außenrotation',0,[{},{inn:-50}],['insp','temi'],['delt'],'Nur wenige Außenrotatoren. Vom Deltoideus hilft die Pars spinalis.',[0,50]],
-['guertel','Elevation',0,[{hoch:15}],['trap','lev'],['rma','rmi'],'Vom Trapezius die Pars descendens. Schulterzucken testet den N. accessorius.',[0,15]],
-['guertel','Depression',[{hoch:12}],[{hoch:-5}],['trap','pemi'],['lat','subc','sean'],'Vom Trapezius die Pars ascendens. Hält den Körper beim Stützen.',[12,-5]],
+['schulter','Anteversion',0,[{abds:10},{ante:105}],['delt/0','pema/0'],['bibr','corb'],'Von Deltoideus und Pectoralis major arbeitet vor allem die Pars clavicularis. Über 90 Grad dreht das Schulterblatt mit (Serratus anterior, Trapezius).',[0,115]],
+['schulter','Retroversion',0,[{},{ante:-38}],['lat','tema','delt/2'],['trbr/0'],'Vom Deltoideus nur die Pars spinalis, vom Triceps nur das Caput longum.',[0,38]],
+['schulter','Abduktion',0,[{abds:28},{abd:86}],['delt/1','susp'],['delt/02','bibr/0','sean/2','trap/02'],'Hauptteil ist die Pars acromialis, ab etwa 60 Grad helfen Pars clavicularis und spinalis mit. Der Supraspinatus hilft vor allem am Anfang. Serratus anterior und Trapezius drehen das Schulterblatt, nur so geht es über 90 Grad.',[0,114]],
+['schulter','Adduktion',[{abds:28},{abd:86}],0,['pema','lat','tema'],['delt/02','trbr/0','bibr/1','corb','temi'],'Die kräftigen Muskeln zum Klettern und Hochziehen. Vom Deltoideus adduzieren Pars clavicularis und spinalis, solange der Arm unter etwa 60 Grad steht.',[114,0]],
+['schulter','Innenrotation',0,[{},{inn:75}],['subs','pema','lat','tema'],['delt/0','bibr'],'Subscapularis ist der wichtigste Innenrotator, vom Deltoideus hilft die Pars clavicularis. Test: Lift off, Handrücken vom Rücken abheben.',[0,75]],
+['schulter','Außenrotation',0,[{},{inn:-50}],['insp','temi'],['delt/2'],'Nur wenige Außenrotatoren. Vom Deltoideus hilft die Pars spinalis.',[0,50]],
+['guertel','Elevation',0,[{hoch:15}],['trap/0','lev'],['rma','rmi'],'Vom Trapezius die Pars descendens. Schulterzucken testet den N. accessorius.',[0,15]],
+['guertel','Depression',[{hoch:12}],[{hoch:-5}],['trap/2','pemi'],['lat','subc','sean/2'],'Vom Trapezius die Pars ascendens. Hält den Körper beim Stützen.',[12,-5]],
 ['guertel','Protraktion',0,[{vor:16}],['sean','pemi'],['pema'],'Der Boxermuskel Serratus anterior. Fällt der N. thoracicus longus aus, steht das Schulterblatt ab (Scapula alata).',[0,16]],
-['guertel','Retraktion',[{vor:12}],[{vor:-12}],['trap','rma','rmi'],['lat'],'Schulterblätter zusammenziehen, vom Trapezius die Pars transversa.',[12,-12]],
-['ell','Flexion',0,[{flex:135}],['brai','bibr','br'],['pt','ecrl'],'Der Brachialis beugt in jeder Stellung, der Biceps am besten in Supination, der Brachioradialis in Mittelstellung.',[0,135]],
+['guertel','Retraktion',[{vor:12}],[{vor:-12}],['trap/1','rma','rmi'],['trap/02','lat'],'Schulterblätter zusammenziehen, vom Trapezius vor allem die Pars transversa.',[12,-12]],
+['ell','Flexion',0,[{flex:135}],['brai','bibr','br'],['pt/0','ecrl'],'Der Brachialis beugt in jeder Stellung, der Biceps am besten in Supination, der Brachioradialis in Mittelstellung.',[0,135]],
 ['ell','Extension',[{flex:125}],0,['trbr'],['anco'],'Fällt der N. radialis hoch aus, fehlt die Streckung gegen die Schwerkraft.',[125,0]],
 ['uarm','Pronation',0,[{pro:145}],['pt','pq'],['fcr','br'],'Der Brachioradialis dreht nur bis zur Mittelstellung.',[0,145]],
 ['uarm','Supination',[{pro:145}],0,['bibr','sup'],['br','apl','epl'],'Der Biceps ist bei gebeugtem Ellenbogen der stärkste Supinator, zum Beispiel beim Schrauben.',[145,0]],
@@ -47,12 +48,12 @@ const BEW=[
 ['daumen','Abduktion',0,[{ab:42}],['apl','apbr'],['epb','fpbr'],'Longus vom N. radialis, brevis vom N. medianus. Beim Karpaltunnelsyndrom wird der Brevis schwach.',[0,42]],
 ['daumen','Adduktion',[{ab:42}],0,['adpo'],['iodh','fpbr'],'N. ulnaris. Fällt er aus, hält man Papier nur mit gebeugtem Endgelenk (Froment Zeichen).',[42,0]],
 ['daumen','Opposition',0,[{ab:36,flex:15,dreh:34},{beug:26},{beug:18}],['oppo'],['apbr','fpbr','adpo','fpl'],'Abduktion, Flexion und Drehung zusammen. N. medianus, bei Ausfall die Affenhand.',[0,40]],
-['huefte','Flexion',0,[{flex:108}],['ilp','rect'],['tfl','sart','pect','addl','addb'],'Der Iliopsoas ist der stärkste Hüftbeuger.',[0,108]],
-['huefte','Extension',[{flex:40}],[{flex:-17}],['gmax','bfl','st','sm'],['addm','gmed'],'Der Gluteus maximus bringt dich die Treppe hoch und aus dem Sitzen.',[40,-17]],
-['huefte','Abduktion',0,[{abd:42}],['gmed','gmin'],['tfl','gmax','piri','sart'],'Im Einbeinstand halten sie das Becken gerade. Ausfall des N. gluteus superior: Trendelenburg Zeichen.',[0,42]],
-['huefte','Adduktion',[{abd:38}],[{abd:-9}],['addl','addb','addm','grac','pect'],['admi','qf','obex','gmax'],'Fast alles N. obturatorius. Der oberflächliche Teil des Adductor magnus gehört zum N. tibialis.',[38,-9]],
-['huefte','Innenrotation',0,[{inn:35}],['gmin','gmed','tfl'],['addm'],'Vordere Anteile von Gluteus medius und minimus. N. gluteus superior.',[0,35]],
-['huefte','Außenrotation',0,[{inn:-42}],['gmax','qf','oig','piri'],['obex','sart','gmed','bfl','ilp'],'Viele kräftige Außenrotatoren, deshalb zeigt der Fuß bei einer Schenkelhalsfraktur nach außen.',[0,42]],
+['huefte','Flexion',0,[{flex:108}],['ilp','rect'],['tfl','sart','pect','addl','addb','gmed/0','gmin/0'],'Der Iliopsoas ist der stärkste Hüftbeuger.',[0,108]],
+['huefte','Extension',[{flex:40}],[{flex:-17}],['gmax','bfl','st','sm'],['addm/1','gmed/2','gmin/1'],'Der Gluteus maximus bringt dich die Treppe hoch und aus dem Sitzen. Vom Adductor magnus hilft vor allem der oberflächliche Teil (N. tibialis).',[40,-17]],
+['huefte','Abduktion',0,[{abd:42}],['gmed','gmin'],['tfl','gmax/0','piri','sart'],'Alle Teile von Gluteus medius und minimus abduzieren. Im Einbeinstand halten sie das Becken gerade. Ausfall des N. gluteus superior: Trendelenburg Zeichen.',[0,42]],
+['huefte','Adduktion',[{abd:38}],[{abd:-9}],['addl','addb','addm','grac','pect'],['admi','qf','obex','gmax/1'],'Fast alles N. obturatorius. Der oberflächliche Teil des Adductor magnus gehört zum N. tibialis.',[38,-9]],
+['huefte','Innenrotation',0,[{inn:35}],['gmin/0','gmed/0','tfl'],['addm/1'],'Vordere Anteile von Gluteus medius und minimus. N. gluteus superior.',[0,35]],
+['huefte','Außenrotation',0,[{inn:-42}],['gmax','qf','oig','piri'],['obex','sart','gmed/2','gmin/1','addm/0','bfl','ilp/1'],'Vom Gluteus medius und minimus nur die hinteren Teile. Viele kräftige Außenrotatoren, deshalb zeigt der Fuß bei einer Schenkelhalsfraktur nach außen.',[0,42]],
 ['knie','Flexion',0,[{flex:122}],['bfl','bfb','st','sm'],['grac','sart','gast','pop','plan'],'Ischiokrurale Muskeln: alles N. tibialis, nur das Caput breve vom N. fibularis communis.',[0,122]],
 ['knie','Extension',[{flex:115}],0,['rect','vl','vm','vi'],['tfl'],'Quadriceps, N. femoralis. Patellarsehnenreflex: L3, L4.',[115,0]],
 ['knie','Innenrotation (gebeugt)',[{flex:88}],[{flex:88,inn:18}],['st','sm','pop'],['grac','sart'],'Der Popliteus löst die Schlussrotation und entriegelt das Knie.',[0,18]],
@@ -64,15 +65,15 @@ const BEW=[
 ['zehen','Flexion',0,[{flex:32},{flex:42},{flex:28}],['fdl','fhl','fdbr','fhbr'],['lumf','iopf','iodf','qupl','fdmf'],'Alles aus dem N. tibialis und seinen Nn. plantares.',[0,32]],
 ['zehen','Extension',0,[{flex:-46},{},{}],['edl','ehl','edbr','ehbr'],[],'N. fibularis profundus.',[0,46]],
 ['rumpf','Flexion',0,je(6,{flex:8.5}),['reab','obex2','obin'],['ilp','pyra'],'Bauchmuskeln beidseits. Beim Sit up arbeitet ab der Hälfte vor allem der Iliopsoas.',[0,51]],
-['rumpf','Extension',je(6,{flex:7}),je(6,{flex:-5}),['ilio','longi','spin'],['mult','semi','qulu'],'Autochthone Rückenmuskeln beidseits, Rr. dorsales.',[42,-30]],
-['rumpf','Seitneigung nach rechts',0,je(6,{lat:5}),['obex2:r','obin:r','qulu:r'],['ilio:r','longi:r','itv:r','lc:r'],'Alle Muskeln der gleichen Seite.',[0,30]],
-['rumpf','Rotation nach rechts',0,je(6,{rot:4.5}),['obin:r','obex2:l'],['mult:l','rot:l','semi:l'],'Der innere schräge Bauchmuskel der gleichen und der äußere der Gegenseite ziehen gemeinsam.',[0,27]],
+['rumpf','Extension',je(6,{flex:7}),je(6,{flex:-5}),['ilio/01','longi/0','spin/0'],['mult','semi/0','qulu'],'Autochthone Rückenmuskeln beidseits, Rr. dorsales.',[42,-30]],
+['rumpf','Seitneigung nach rechts',0,je(6,{lat:5}),['obex2:r','obin:r','qulu:r'],['ilio/01:r','longi/0:r','itv:r','lc:r'],'Alle Muskeln der gleichen Seite.',[0,30]],
+['rumpf','Rotation nach rechts',0,je(6,{rot:4.5}),['obin:r','obex2:l'],['mult:l','rot:l','semi/0:l'],'Der innere schräge Bauchmuskel der gleichen und der äußere der Gegenseite ziehen gemeinsam.',[0,27]],
 ['hals','Flexion',0,je(8,{flex:5.5}),['loca','loco','rcan'],['scm','sca'],'Kinn zur Brust.',[0,44]],
-['hals','Extension',0,je(8,{flex:-5}),['trap','spl','semi'],['rcma','rcmi','ocs','longi','scm'],'Der Sternocleidomastoideus streckt beidseitig im Kopfgelenk und beugt die untere Halswirbelsäule.',[0,40]],
-['hals','Seitneigung nach rechts',0,je(8,{lat:4.4}),['scm:r','sca:r','scme:r','scp:r'],['spl:r','trap:r','lev:r','rcla:r'],'Alle Muskeln der gleichen Seite.',[0,35]],
-['hals','Rotation nach rechts',0,[{rot:2},{rot:3},{rot:4},{rot:4},{rot:4},{rot:4},{rot:34},{}],['scm:l','spl:r','oci:r'],['rcma:r','longi:r','semi:l'],'Der Sternocleidomastoideus dreht zur Gegenseite. Die Hälfte der Drehung passiert zwischen Atlas und Axis.',[0,55]],
-['kiefer','Mund öffnen',0,[{auf:21}],['ptla','diga'],['mylh','genh','plat'],'Der Pterygoideus lateralis leitet die Öffnung ein, dann helfen Mundbodenmuskeln und Schwerkraft.',[0,21]],
-['kiefer','Mund schließen',[{auf:21}],0,['mass','temp','ptme'],[],'Alle vom N. mandibularis (V3).',[21,0]]
+['hals','Extension',0,je(8,{flex:-5}),['trap/0','spl','semi/12'],['rcma','rcmi','ocs','longi/12','ilio/2','spin/1','scm'],'Der Sternocleidomastoideus streckt beidseitig im Kopfgelenk und beugt die untere Halswirbelsäule.',[0,40]],
+['hals','Seitneigung nach rechts',0,je(8,{lat:4.4}),['scm:r','sca:r','scme:r','scp:r'],['spl:r','trap/0:r','lev:r','rcla:r'],'Alle Muskeln der gleichen Seite.',[0,35]],
+['hals','Rotation nach rechts',0,[{rot:2},{rot:3},{rot:4},{rot:4},{rot:4},{rot:4},{rot:34},{}],['scm:l','spl:r','oci:r'],['rcma:r','longi/2:r','semi/12:l','trap/0:l'],'Der Sternocleidomastoideus dreht zur Gegenseite, die Pars descendens des Trapezius auch. Die Hälfte der Drehung passiert zwischen Atlas und Axis.',[0,55]],
+['kiefer','Mund öffnen',0,[{auf:21}],['ptla/1','diga'],['mylh','genh','plat'],'Das Caput inferius des Pterygoideus lateralis leitet die Öffnung ein, dann helfen Mundbodenmuskeln und Schwerkraft.',[0,21]],
+['kiefer','Mund schließen',[{auf:21}],0,['mass','temp','ptme'],['ptla/0'],'Alle vom N. mandibularis (V3). Das Caput superius des Pterygoideus lateralis führt dabei den Discus.',[21,0]]
 ];
 // Welche Nerven im Modell zu welchem Muskel gehören
 const MNERV={ptla:'ntri',diga:'nfac nalv',mass:'ntri',temp:'ntri',ptme:'ntri',mylh:'nalv',genh:'nhyp',plat:'nfac',scm:'nacc',trap:'nacc',delt:'naxi',temi:'naxi',susp:'nssc',insp:'nssc',sean:'nthl',lat:'nthd',pema:'npec',pemi:'npec',lev:'ndsc',rma:'ndsc',rmi:'ndsc',fdp:'nmed nuln',lumh:'nmed nuln',fpbr:'nmed nuln',bfl:'nisc',bfb:'nisc nfic',st:'nisc',sm:'nisc',addm:'nobt nisc',pect:'nfem nobt',gmed:'ngls',gmin:'ngls',tfl:'ngls',reab:'nint',obex2:'nint',obin:'nint nilh',pyra:'nint',qulu:'nint',tema:'nplb',subs:'nplb',subc:'nplb',ilp:'nfem',ta:'nfic nfip',edl:'nfic nfip',ehl:'nfic nfip',fite:'nfic nfip',edbr:'nfip',ehbr:'nfip',fibl:'nfic nfis',fibb:'nfic nfis'};
@@ -130,5 +131,11 @@ const GRUPPEN=[
 ['Suprahyale Muskeln','Mundboden, heben das Zungenbein beim Schlucken.',['diga','styh','mylh','genh'],'s'],
 ['Infrahyale Muskeln','Ziehen Zungenbein und Kehlkopf nach unten. Ansa cervicalis.',['steh','stet','thyh','omoh'],'v'],
 ['Treppenmuskeln','Zwischen Scalenus anterior und medius liegt die Skalenuslücke mit Plexus brachialis und A. subclavia.',['sca','scme','scp'],'v'],
-['Prävertebrale Muskeln','Direkt vor der Halswirbelsäule, beugen den Kopf.',['loco','loca','rcan','rcla'],'v']]]
+['Prävertebrale Muskeln','Direkt vor der Halswirbelsäule, beugen den Kopf.',['loco','loca','rcan','rcla'],'v']]],
+['Nacken',['c1','C4','C7','Th3','ocs'],[
+['Oberflächliche Schicht','Eingewandert, sie bewegen vor allem das Schulterblatt. M. trapezius: N. accessorius. M. levator scapulae: N. dorsalis scapulae.',['trap','lev'],'h',['kocc','C7','lev','scap']],
+['M. splenius','Liegt direkt unter dem M. trapezius und wickelt sich um die tiefen Muskeln. Dreht den Kopf zur gleichen Seite. Laterale Äste der Rr. dorsales.',['spl'],'h',['c1','C7','ocs','Th3']],
+['Lange tiefe Nackenmuskeln','M. semispinalis capitis bildet den Wulst neben der Mittellinie, durch ihn tritt der N. occipitalis major. Alle von Rr. dorsales versorgt.',['semi','longi','spin','mult','ilio'],'h',['c1','C7','ocs','Th3']],
+['Kurze Nackenmuskeln (hintere)','Vier Muskeln zwischen Os occipitale, Atlas und Axis, alle vom N. suboccipitalis (R. dorsalis von C1). Sie stellen den Kopf fein ein. Rectus major, Obliquus superior und Obliquus inferior begrenzen das Trigonum suboccipitale mit A. vertebralis und N. suboccipitalis.',['rcma','rcmi','ocs','oci'],'h',['c1','c2','ocs','rcma']],
+['Kurze Kopfmuskeln vorn und seitlich','Vom Atlas zum Os occipitale, Rr. ventrales von C1. Gehören deshalb nicht zu den autochthonen Rückenmuskeln.',['rcan','rcla'],'v',['c1','rcan','rcla']]]]
 ];

@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>Anatomie Delta, 3D Körperatlas zum Lernen</title>
+<title>Anatomie Delta: 3D Anatomie Atlas, kostenlos lernen</title>
 <meta name="author" content="Flavio Ritsch">
-<meta name="description" content="Anatomie Delta: Drehbarer 3D Körperatlas zum Lernen mit Active Recall: Knochen, Muskeln, Sehnen, Ligamente, Gefäße, Nerven, Organe und Gehirn.">
+<meta name="description" content="Kostenloser 3D Anatomie Atlas auf Deutsch fürs Medizinstudium: Muskeln, Gelenke, Nerven, Fragen und Prüfung. Ohne Anmeldung, direkt im Browser.">
+<link rel="canonical" href="https://anatomie-delta.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Anatomie Delta"><meta property="og:title" content="Anatomie Delta: 3D Anatomie Atlas, kostenlos lernen"><meta property="og:description" content="Kostenloser 3D Anatomie Atlas auf Deutsch fürs Medizinstudium: Muskeln, Gelenke, Nerven, Fragen und Prüfung. Ohne Anmeldung, direkt im Browser."><meta property="og:url" content="https://anatomie-delta.vercel.app/"><meta property="og:image" content="https://anatomie-delta.vercel.app/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Drehbarer 3D Körper mit Muskeln in Anatomie Delta"><meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Anatomie Delta","url":"https://anatomie-delta.vercel.app/","inLanguage":"de"},{"@type":["WebApplication","LearningResource"],"name":"Anatomie Delta","url":"https://anatomie-delta.vercel.app/","description":"Kostenloser 3D Anatomie Atlas auf Deutsch fürs Medizinstudium: Muskeln, Gelenke, Nerven, Fragen und Prüfung. Ohne Anmeldung, direkt im Browser.","applicationCategory":"EducationalApplication","operatingSystem":"Web, iOS, Android, Windows, macOS","browserRequirements":"WebGL","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"educationalLevel":"Medizinstudium, Vorklinik","learningResourceType":"3D Atlas, Quiz","author":{"@type":"Person","name":"Flavio Ritsch"},"image":"https://anatomie-delta.vercel.app/vorschau.jpg","license":"https://creativecommons.org/licenses/by-sa/4.0/deed.de"}]}</script>
 <meta name="theme-color" content="#2a1a33">
 <link rel="icon" href="symbol.svg">
 <link rel="apple-touch-icon" href="symbol-180.png">
@@ -11,49 +14,78 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Anatomie Delta">
 <link rel="manifest" href="app.webmanifest">
-<link rel="preload" href="koerper.dat" as="fetch" crossorigin>
 <link rel="stylesheet" href="stil.css">
-</head><body><div id="app">
+<noscript><style>#lade{display:none}</style></noscript></head><body><noscript><p style="padding:20px">Der 3D Atlas braucht JavaScript. Ohne JavaScript kannst du die <a href="anatomie-lernen-kostenlos.html">Übersicht mit Muskeltabellen, Gelenken, Nerven und Fragen</a> lesen.</p></noscript><div id="app">
 <header><h1>Anatomie Delta</h1><p id="proto">Prototyp von Flavio Ritsch</p></header><nav id="nav" aria-label="Bereiche"></nav>
-<div id="buehne"><div id="lade"><strong id="ltext">Der Körper wird geladen</strong><i><b id="lbal"></b></i></div><div id="schild" hidden></div><div id="steuer"></div><canvas id="karte" width="132" height="360" role="img" aria-label="Kleine Körperkarte, tippen springt zur Stelle"></canvas>
- <div id="leiste"><div id="sicht"></div><div id="schichtbox"><label for="schicht">Muskeln abtragen</label><span id="sname" aria-live="polite"></span><div><button id="wenig" aria-label="Eine Muskelschicht zurückholen">−</button><input type="range" id="schicht" min="0" max="5" step="1" value="0"><button id="mehr" aria-label="Eine Muskelschicht abtragen">+</button></div></div></div></div>
+<div id="buehne"><div id="lade" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100"><strong id="ltext">3D Körper wird geladen</strong><i><b id="lbal"></b></i><small id="lklein">Kostenlos, ohne Anmeldung</small></div><div id="nach" hidden aria-live="off"><span></span><i></i></div><div id="schild" hidden></div><div id="steuer"></div><div id="plab" hidden><svg aria-hidden="true"></svg></div><canvas id="karte" width="132" height="360" role="img" aria-label="Kleine Körperkarte, tippen springt zur Stelle"></canvas>
+ <div id="tipp" hidden>Tippe auf eine Struktur</div><div id="leiste"><div id="sicht" role="group" aria-label="Ansicht und Bereich"></div><div id="schichtbox" role="group" aria-label="Muskeln abtragen"><b>Muskeln abtragen</b><div id="stapel"></div><span id="sname" aria-live="polite"></span></div></div></div>
 <aside>
 <button id="griff" aria-label="Lernblatt vergrößern"><i></i></button>
+<div id="unter" class="umsch" role="group" aria-label="Unterseiten" hidden></div>
 <section id="s-entd">
- <div><input type="search" id="suche" placeholder="Suchen, z. B. Soleus oder N. ulnaris" aria-label="Struktur suchen" autocomplete="off"><div id="treffer" style="margin-top:6px"></div></div>
+ <div class="chips roll" id="vor" role="group" aria-label="Was zeigen"></div>
+ <div id="suchz"><input type="search" id="suche" placeholder="Suchen, z. B. Soleus oder N. ulnaris" aria-label="Struktur suchen" autocomplete="off"><div id="treffer"></div></div>
  <div id="info" aria-live="polite"></div>
- <div><p class="mut" style="margin-bottom:6px">Ansicht</p><div class="chips" id="vor"></div></div>
- <div><label for="farbe">Farben</label><select id="farbe" style="margin-top:6px"><option value="natur">Natürlich</option><option value="nerv">Muskeln nach Nerv</option></select><div id="legende" class="liste" style="margin-top:8px"></div></div>
- <div><p class="mut" style="margin-bottom:6px">Einzelne Systeme</p><div class="schalter" id="sys"></div></div>
- <div class="reihe"><button id="zurueck">Letztes Ausblenden zurück</button><button id="alles">Alles zurücksetzen</button></div>
- <div class="reihe"><button id="sichern">Lernstand sichern</button><button id="holen">Lernstand laden</button><input type="file" id="datei" accept=".json" hidden></div>
- <p class="mut"><strong>Prototyp von Flavio Ritsch.</strong> Zum Lernen gedacht, kann Fehler enthalten. 3D Modell: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" style="color:inherit">CC BY SA 2.1 Japan</a>, vereinfacht. Ligamente, Nerven, Sehnenflächen und die meisten Gefäße: <a href="https://www.z-anatomy.com" style="color:inherit">Z Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" style="color:inherit">CC BY SA 4.0</a>, angepasst. Dieser Atlas steht unter denselben Bedingungen. Verläufe sind vereinfacht und können um einige Millimeter abweichen.</p>
+ <details class="mehrinfo"><summary>Farben und Kombinieren</summary>
+  <label for="farbe">Farben</label><select id="farbe" style="margin-top:6px"><option value="natur">Natürlich</option><option value="kern">Das Wichtigste</option><option value="nerv">Muskeln nach Nerv</option><option value="stand">Nach meinem Wissen</option></select><div id="legende" class="liste" style="margin-top:8px"></div>
+  <p class="zw">Systeme kombinieren</p><div class="schalter" id="sys"></div>
+  <div class="reihe" style="margin-top:12px"><button id="zurueck">Letztes Ausblenden zurück</button><button id="alles">Alles zurücksetzen</button></div>
+ </details>
 </section>
-<section id="s-quiz" hidden><div id="uart" class="reihe"><button data-t="find">Finden</button><button data-t="name">Benennen</button></div><div id="qf" aria-live="polite"></div><details id="qwahl"><summary><span class="mut">Was üben?</span> <strong id="qkurz"></strong></summary><div class="chips" id="qs"></div><div class="chips" id="qr" style="margin-top:8px"></div><div style="margin-top:10px"><label for="qg">Funktionelle Gruppe</label><select id="qg" style="margin-top:6px"></select></div></details></section>
+<section id="s-quiz" hidden><div id="qz" class="reihe" hidden></div>
+ <div id="qwahl" hidden></div>
+ <div id="qf" aria-live="polite"></div></section>
 <section id="s-grup" hidden><div id="gf"></div></section>
+<section id="s-nerv" hidden><div id="nf"></div></section>
 <section id="s-prf" hidden><div id="pf"></div></section>
 <section id="s-bew" hidden><div id="bf"></div></section>
 <section id="s-them" hidden><div id="tf"></div></section>
+<section id="s-gel" hidden><div id="jf"></div></section>
+<section id="s-hals" hidden><div id="kf"></div></section>
+<section id="s-mehr"><!--lesen--><details class="mehrinfo"><summary>Zum Nachlesen: Tabellen und Fragen</summary><div class="lesen"><a href="muskeln-arm.html">Muskeln Arm und Hand</a><a href="muskeln-bein.html">Muskeln Bein und Fuß</a><a href="muskeln-ruecken-rumpf.html">Muskeln Rücken und Rumpf</a><a href="muskeln-kopf-hals.html">Muskeln Kopf und Hals</a><a href="gelenke.html">Gelenke und Bänder</a><a href="halsfaszien.html">Halsfaszien</a><a href="nerven-plexus.html">Plexus und Dermatome</a><a href="anatomie-fragen.html">Fragen mit Antworten</a><a href="anatomie-lernen-kostenlos.html">So lernst du damit</a></div></details><!--/lesen--><details class="mehrinfo"><summary>Über diese Seite und Sicherung</summary>
+ <div class="reihe"><button id="sichern">Lernstand sichern</button><button id="holen">Lernstand laden</button><input type="file" id="datei" accept=".json" hidden></div>
+ <p class="mut" style="margin-top:10px"><strong>Prototyp von Flavio Ritsch.</strong> Lernprojekt von Studis für Studis, kein Ersatz für Lehrbuch oder Kurs. Fehler sind möglich, melde sie gern an Flavio Ritsch. Die Auswahl „Das Wichtigste“ ist an den IMPP Gegenstandskatalog angelehnt und keine Garantie für deine Prüfung. 3D Modell: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" style="color:inherit">CC BY SA 2.1 Japan</a>, vereinfacht. Ligamente, Nerven, Sehnenflächen und die meisten Gefäße: <a href="https://www.z-anatomy.com" style="color:inherit">Z Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" style="color:inherit">CC BY SA 4.0</a>, angepasst. Selbst geformt sind N. phrenicus, die Hautnerven am Hals, die Ansa cervicalis, der Anfang der A. transversa colli, die Bänder der Kopfgelenke und die tiefen Halsfaszien. Dieser Atlas steht unter denselben Bedingungen. Verläufe sind vereinfacht und können um einige Millimeter abweichen.</p></details></section>
 </aside></div>
 <!-- Reihenfolge ist wichtig: erst Bibliothek und Inhalte, dann die Teile der App -->
+<script src="netz.js"></script>
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="teile.js"></script>
+<script src="punkte.js"></script>
+<script src="partes.js"></script>
 <script src="themen.js"></script>
 <script src="bewegungen.js"></script>
 <script src="gelenke.js"></script>
+<script src="faelle.js"></script>
+<script src="wissen.js"></script>
+<script src="gelenkwissen.js"></script>
+<script src="halswissen.js"></script>
+<script src="nerven.js"></script>
+<script src="hautlage.js"></script>
+<script src="wichtig.js"></script>
+<script src="sicht.js"></script>
 <script src="basis.js"></script>
 <script src="lernstand.js"></script>
+<script src="material.js"></script>
 <script src="buehne.js"></script>
+<script src="fein.js"></script>
+<script src="feinnetz.js"></script>
 <script src="sichtbar.js"></script>
 <script src="antippen.js"></script>
 <script src="karte.js"></script>
 <script src="entdecken.js"></script>
 <script src="ueben.js"></script>
+<script src="punkte3d.js"></script>
+<script src="haut.js"></script>
+<script src="nervenseite.js"></script>
 <script src="zusammenhaenge.js"></script>
 <script src="gruppen.js"></script>
 <script src="bewegen.js"></script>
+<script src="gelenkseite.js"></script>
+<script src="halsquer.js"></script>
+<script src="halsseite.js"></script>
 <script src="pruefung.js"></script>
+<script src="karten.js"></script>
 <script src="handy.js"></script>
 <script src="navigation.js"></script>
 <script src="laden.js"></script>

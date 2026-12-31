@@ -2,13 +2,13 @@
 const ray=new THREE.Raycaster(),cv=ren.domElement;const drehen=()=>{const w=kam.position.clone().sub(ste.target),a=Math.atan2(w.y,w.x),d=WINKEL.map(x=>Math.abs(((a-x+Math.PI*3)%(Math.PI*2))-Math.PI)),i=d.indexOf(Math.min(...d));SICHT[(i+1)%3][1]()};let ab=null,letzt=null;
 const koerperteile=()=>teile.filter(p=>p.z>0).map(p=>p.m);
 const strahl=(x,y)=>{const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),kam)};
-function treffe(x,y){strahl(x,y);const l=teile.filter(p=>p.z>=1),h=ray.intersectObjects(l.map(p=>p.m));let a=h[0],p=a?.object.userData.p;if(p){const s=h.find(t=>t.object.userData.p.von==p&&t.distance<a.distance+.6);if(s)return s.object.userData.p}
+function treffe(x,y){if(nervTab()){const p=nTreffe(x,y);if(p)return p}strahl(x,y);const l=teile.filter(p=>p.z>=1&&!(istFasz(p.k)&&(tab!='hals'||HS.k))),h=ray.intersectObjects(l.map(p=>p.m));let a=h[0],p=a?.object.userData.p;if(p){const s=h.find(t=>t.object.userData.p.von==p&&t.distance<a.distance+.6&&(!t.object.userData.p.ort||t.point.distanceTo(t.object.userData.p.ort)<t.object.userData.p.rad+1));if(s)return s.object.userData.p}
  // dünne Strukturen großzügig treffen
  if(!p||!DUENN.includes(TEILE[p.k].s)){const d=l.filter(q=>DUENN.includes(TEILE[q.k].s)&&(!an.m||!p||TEILE[p.k].s!='m')).map(q=>q.m);if(d.length)for(const r of[5,10,15])for(let i=0;i<8;i++){strahl(x+Math.cos(i*.785)*r,y+Math.sin(i*.785)*r);const t=ray.intersectObjects(d)[0];if(t&&(!a||t.distance<a.distance+6))return t.object.userData.p}}
  return p||null}
 cv.addEventListener('pointerdown',e=>{ab=ab?{x:-99,y:-99}:{x:e.clientX,y:e.clientY}});
 addEventListener('pointerup',e=>{const a=ab;ab=null;if(!a||e.target!=cv||e.button||Math.hypot(e.clientX-a.x,e.clientY-a.y)>7)return;const j=performance.now(),x=e.clientX,y=e.clientY;
- if(letzt&&j-letzt.j<330&&Math.hypot(x-letzt.x,y-letzt.y)<24&&!(tab=='find'&&!fertig||tab=='prf')){letzt=null;strahl(x,y);if(ray.intersectObjects(koerperteile()).length)gleite(punkt(x,y),.42,true);else{ort='ganz';fahr(bereich('ganz'))}return}letzt={j,x,y};tippe(treffe(x,y))});
+ if(letzt&&j-letzt.j<330&&Math.hypot(x-letzt.x,y-letzt.y)<24&&!(modus()=='find'&&!fertig||tab=='prf')){letzt=null;strahl(x,y);if(ray.intersectObjects(koerperteile()).length)gleite(punkt(x,y),.42,true);else allesZeigen();return}letzt={j,x,y};tippe(treffe(x,y))});
 addEventListener('pointercancel',()=>ab=null);
 // Zoomen immer auf die Stelle unter Maus oder Fingern
 const MITTE=new THREE.Vector3(0,-95,830),RAUM=new THREE.Box3(new THREE.Vector3(-330,-260,-20),new THREE.Vector3(330,120,1680));
@@ -26,5 +26,9 @@ cv.addEventListener('touchmove',e=>{if(e.touches.length!=2||!zwei)return;const n
 cv.addEventListener('touchend',e=>{if(e.touches.length<2)zwei=null},{passive:true});
 const mitte=()=>{const r=cv.getBoundingClientRect();return punkt(r.left+r.width/2,r.top+r.height/2)};
 const rueck=(x,y)=>{const h=cv.clientHeight*.3,c0=kam.position.clone(),t0=ste.target.clone();schieb(x*h,y*h);const c1=kam.position.clone(),t1=ste.target.clone();kam.position.copy(c0);ste.target.copy(t0);weich(c0,t0,c1,t1)};
+// In einer Frage führt der Knopf zurück zur markierten Struktur, sonst zeigt er den ganzen Körper
+const markiert=()=>tab=='prf'?PR&&!PR.fertig&&PR.F[PR.i]?.bild?PR.F[PR.i].k:null:(tab=='name'||kartenTab())&&wahl?wahl.k:null;
+function zuStruktur(k){fahr(gross(box(rechts(k))),blick(teile.filter(p=>p.k==k),TEILE[k]))}
+function allesZeigen(){const k=markiert();if(k)return zuStruktur(k);ort='ganz';fahr(bereich('ganz'))}
 const STEUER=[['+','Näher heran',()=>gleite(mitte(),.6)],['−','Weiter weg',()=>gleite(ste.target.clone(),1.65)],['↑','Nach oben',()=>rueck(0,1)],['↓','Nach unten',()=>rueck(0,-1)],['←','Nach links',()=>rueck(1,0)],['→','Nach rechts',()=>rueck(-1,0)]];
-$('steuer').append(...[STEUER[0],STEUER[1],['⤢','Alles zeigen',()=>{ort='ganz';fahr(bereich('ganz'))}],['↻','Ansicht wechseln: vorn, hinten, Seite',drehen]].map(([t,n,f],i)=>el('button',{class:i<2?'zoom':i==3?'dreh':'',textContent:t,'aria-label':n,title:n,onclick:f})));
+$('steuer').append(...[STEUER[0],STEUER[1],[2,'Alles zeigen, in einer Frage zurück zur Markierung',()=>allesZeigen()],[3,'Ansicht wechseln: vorn, hinten, Seite',drehen]].map(([t,n,f],i)=>el('button',{class:i<2?'zoom':i==3?'dreh':'',innerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+['M12 5v14M5 12h14','M5 12h14','M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5','M4.5 12a7.5 7.5 0 0 1 12.9-5.2L20 9.4M20 4.4v5h-5M19.5 12a7.5 7.5 0 0 1-12.9 5.2L4 14.6M4 19.6v-5h5'][i]+'"/></svg>','aria-label':n,title:n,onclick:f})));

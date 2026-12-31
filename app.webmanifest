@@ -1,5 +1,5 @@
 {
- "name": "Anatomie Delta",
+ "name": "Anatomie Delta: 3D Anatomie Atlas",
  "short_name": "Anatomie Delta",
  "start_url": ".",
  "display": "standalone",
@@ -23,5 +23,11 @@
    "sizes": "any",
    "type": "image/svg+xml"
   }
- ]
+ ],
+ "description": "Kostenloser 3D Anatomie Atlas auf Deutsch fürs Medizinstudium: Muskeln, Gelenke, Nerven, Fragen und Prüfung. Ohne Anmeldung, direkt im Browser.",
+ "categories": [
+  "education",
+  "medical"
+ ],
+ "id": "./"
 }

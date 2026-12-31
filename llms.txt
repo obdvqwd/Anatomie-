@@ -1,0 +1,24 @@
+# Anatomie Delta
+
+> Kostenloser 3D Anatomie Atlas auf Deutsch für Medizinstudierende in der Vorklinik (Deutschland, Österreich, Schweiz). Läuft im Browser auf Handy und Computer, ohne Anmeldung. Prototyp von Flavio Ritsch, Lernprojekt von Studis für Studis.
+
+- Umfang: 766 Strukturen im 3D Modell, davon 168 Muskeln mit Ursprung, Ansatz, Funktion und Innervation
+- Funktionen: drehen und antippen, Muskeln schichtweise abtragen, Bewegungen abspielen, Plexus und Dermatome am Körper, Finden und Benennen, Prüfung mit 20 Fragen
+- Preis: kostenlos, keine Käufe
+- Grenzen: Prototyp, Fehler sind möglich, kein Ersatz für Lehrbuch oder Kurs, Verläufe vereinfacht
+- 3D Quellen: BodyParts3D (CC BY SA 2.1 Japan) und Z Anatomy (CC BY SA 4.0), angepasst
+- Stand: 2026-12-31
+
+## Seiten
+
+- [3D Atlas](https://anatomie-delta.vercel.app/): die Anwendung selbst, braucht JavaScript
+- [Muskeln Schulter, Arm und Hand](https://anatomie-delta.vercel.app/muskeln-arm.html): Ursprung, Ansatz, Funktion, Innervation
+- [Muskeln Hüfte, Bein und Fuß](https://anatomie-delta.vercel.app/muskeln-bein.html): Ursprung, Ansatz, Funktion, Innervation
+- [Muskeln Rücken und Rumpf](https://anatomie-delta.vercel.app/muskeln-ruecken-rumpf.html): autochthone Rückenmuskeln, Bauchwand, Atemmuskeln, Beckenboden
+- [Muskeln Kopf, Hals und Nacken](https://anatomie-delta.vercel.app/muskeln-kopf-hals.html): Kaumuskeln, mimische Muskeln, Hals, kurze Nackenmuskeln
+- [Gelenke und Bänder](https://anatomie-delta.vercel.app/gelenke.html): Gelenktyp, Gelenkkörper, Bänder, Bewegungsumfang, Klinik
+- [Halsfaszien und Hals](https://anatomie-delta.vercel.app/halsfaszien.html): Blätter der Halsfaszie mit Querschnitt, Punctum nervosum, N. phrenicus, Mm. scaleni
+- [Plexus, Hautnerven und Dermatome](https://anatomie-delta.vercel.app/nerven-plexus.html): vier Plexus, Dermatome, Kennmuskeln, Hautnerven
+- [Anatomie Fragen mit Antworten](https://anatomie-delta.vercel.app/anatomie-fragen.html): 215 Fragen mit Antwort und Erklärung
+- [Anatomie kostenlos lernen](https://anatomie-delta.vercel.app/anatomie-lernen-kostenlos.html): Überblick und häufige Fragen
+- [Free 3D anatomy atlas](https://anatomie-delta.vercel.app/free-3d-anatomy-atlas.html): short overview in English
